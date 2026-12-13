@@ -1,45 +1,40 @@
 ---
 title: Home
-description: A basic GitHub Pages site using GitHub's built-in Jekyll.
+description: My free-time writings and music.
 ---
 
-<section class="intro">
-  <div>
-    <p class="eyebrow">GitHub Pages ready</p>
-    <h1>Junkpile Online</h1>
-    <p class="lead">
-      A compact starter site served from the repository root and built by GitHub
-      Pages with Jekyll.
-    </p>
-    <div class="actions">
-      <a class="button" href="#about">Read more</a>
-    </div>
-  </div>
+<section class="post-index">
+  <header class="post-index-header">
+    <p class="eyebrow">Junkpile Online</p>
+    <h1>Posts</h1>
+    <p class="lead">Free-time writings and music.</p>
+  </header>
 
-  <aside class="feature-panel" aria-label="Site highlights">
-    <h2>Site basics</h2>
-    <ul class="feature-list">
-      <li>
-        <strong>Root source</strong>
-        <span>Designed for GitHub Pages publishing from <code>/</code>.</span>
-      </li>
-      <li>
-        <strong>Jekyll native</strong>
-        <span>Markdown, layouts, and SCSS work without a custom deploy action.</span>
-      </li>
-      <li>
-        <strong>Domain ready</strong>
-        <span>Add the final hostname to <code>CNAME</code> when DNS is ready.</span>
-      </li>
-    </ul>
-  </aside>
-</section>
-
-<section class="content-section" id="about">
-  <h2>About</h2>
-  <p>
-    Replace this section with the site copy you want visitors to see. The current
-    files are intentionally plain so the repository can stay focused on Pages
-    content.
-  </p>
+  {% if site.posts.size > 0 %}
+    <ol class="post-list">
+      {% for post in site.posts %}
+        <li class="post-list-item">
+          <div class="post-list-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+            {% if post.kicker %}
+              <span class="post-kicker">{{ post.kicker }}</span>
+            {% endif %}
+          </div>
+          <div class="post-list-content">
+            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            {% if post.subtitle %}
+              <p>{{ post.subtitle }}</p>
+            {% elsif post.description %}
+              <p>{{ post.description }}</p>
+            {% else %}
+              <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 200 }}</p>
+            {% endif %}
+          </div>
+          <a class="post-list-link" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read <span aria-hidden="true">→</span></a>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="post-list-empty">New writing will appear here.</p>
+  {% endif %}
 </section>
