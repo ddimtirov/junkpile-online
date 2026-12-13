@@ -2,6 +2,51 @@
 
 Basic GitHub Pages site using GitHub's built-in Jekyll builder.
 
+## Local development
+
+Install Ruby+Devkit for Windows:
+
+```powershell
+winget install --id RubyInstallerTeam.RubyWithDevKit.3.3 --exact --accept-package-agreements --accept-source-agreements
+```
+
+Reopen PowerShell, then run:
+
+```powershell
+.\scripts\serve.ps1
+```
+
+The script installs Bundler if needed, installs the gems into `vendor/bundle`,
+and serves the site at:
+
+```text
+http://127.0.0.1:4000
+```
+
+### IDEA live preview
+
+Use the **Jekyll Live Preview** run configuration in IDEA. It starts the local
+Jekyll server with LiveReload enabled. Open this URL in IDEA's built-in browser
+preview or in a normal browser:
+
+```text
+http://127.0.0.1:4000
+```
+
+Keep the run configuration active while editing. Jekyll regenerates the site when
+files change, and LiveReload refreshes the preview.
+
+Manual equivalent:
+
+```powershell
+bundle config set path vendor/bundle
+bundle install
+bundle exec jekyll serve --config _config.yml,_config.local.yml --host 127.0.0.1 --port 4000 --livereload
+```
+
+When `bundle install` creates `Gemfile.lock`, commit it if you want to pin the
+local dependency set.
+
 ## GitHub Pages setup
 
 1. Push this repository to `ddimtirov/junkpile-online`.

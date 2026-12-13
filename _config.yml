@@ -1,5 +1,5 @@
 title: Junkpile Online
-description: A small GitHub Pages site built with GitHub's built-in Jekyll.
+description: My free-time writings and music.
 lang: en-US
 timezone: Asia/Tokyo
 
@@ -13,6 +13,11 @@ defaults:
 
 exclude:
   - README.md
+  - credentials.txt
   - Gemfile
   - Gemfile.lock
+  - _config.local.yml
+  - scripts
+  - assets/css/style.css
+  - assets/css/style.css.map
   - vendor
