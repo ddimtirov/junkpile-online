@@ -11,6 +11,7 @@ description: My free-time writings and music.
   </header>
 
   {% if site.posts.size > 0 %}
+    {% assign unlisted_posts = site.posts | where: "unlisted", true %}
     {% assign kickers = site.posts | map: "kicker" | compact | uniq | sort %}
     {% if kickers.size > 0 %}
       <form class="post-filters" aria-label="Filter posts by kicker" autocomplete="off">
@@ -42,6 +43,17 @@ description: My free-time writings and music.
         }
       </style>
     {% endif %}
+    {% if unlisted_posts.size > 0 %}
+      <style>
+        @supports selector(:has(*)) {
+          .post-list-item[data-unlisted] { display: grid; }
+          .post-unlisted-toggle { display: inline-flex; }
+          .post-index:has(#show-unlisted:not(:checked)) .post-list .post-list-item[data-unlisted] {
+            display: none;
+          }
+        }
+      </style>
+    {% endif %}
     <ol class="post-list">
       {% for post in site.posts %}
         {% assign kicker_index = nil %}
@@ -51,11 +63,18 @@ description: My free-time writings and music.
             {% break %}
           {% endif %}
         {% endfor %}
-        <li class="post-list-item"{% if kicker_index != nil %} data-kicker-index="{{ kicker_index }}"{% endif %}>
+        <li class="post-list-item"{% if kicker_index != nil %} data-kicker-index="{{ kicker_index }}"{% endif %}{% if post.unlisted == true %} data-unlisted{% endif %}>
           <div class="post-list-meta">
             <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-            {% if post.kicker %}
-              <span class="post-kicker">{{ post.kicker }}</span>
+            {% if post.kicker or post.unlisted == true %}
+              <div class="post-labels">
+                {% if post.kicker %}
+                  <span class="post-kicker">{{ post.kicker | escape }}</span>
+                {% endif %}
+                {% if post.unlisted == true %}
+                  <span class="post-draft-badge">Draft</span>
+                {% endif %}
+              </div>
             {% endif %}
           </div>
           <div class="post-list-content">
@@ -72,6 +91,37 @@ description: My free-time writings and music.
         </li>
       {% endfor %}
     </ol>
+    {% if unlisted_posts.size > 0 %}
+      <label class="post-unlisted-toggle">
+        <input id="show-unlisted" type="checkbox" autocomplete="off">
+        <span>Show unlisted posts</span>
+      </label>
+      <script>
+        (() => {
+          const toggle = document.getElementById('show-unlisted');
+
+          function syncFromUrl() {
+            const value = new URL(window.location.href).searchParams.get('drafts');
+            toggle.checked = value === 'true' || value === '';
+          }
+
+          syncFromUrl();
+          toggle.addEventListener('change', () => {
+            const url = new URL(window.location.href);
+            if (toggle.checked) {
+              url.searchParams.set('drafts', 'true');
+            } else {
+              url.searchParams.delete('drafts');
+            }
+            if (url.href !== window.location.href) {
+              window.history.pushState(null, '', url);
+            }
+          });
+          window.addEventListener('popstate', syncFromUrl);
+          window.addEventListener('pageshow', syncFromUrl);
+        })();
+      </script>
+    {% endif %}
   {% else %}
     <p class="post-list-empty">New writing will appear here.</p>
   {% endif %}

@@ -2,6 +2,18 @@
 
 Basic GitHub Pages site using GitHub's built-in Jekyll builder.
 
+## Unlisted posts
+
+To publish an article without showing it in the default post list, add
+`unlisted: true` to its front matter in `_posts/`. The article remains available
+at its normal URL. The **Show unlisted posts** checkbox appears below the list
+when at least one unlisted post exists. It works alongside the kicker filters.
+Checking it adds `?drafts=true` to the URL. Share that URL to open the list with
+unlisted posts visible. Unchecking it removes the parameter.
+
+Unlisted posts are public and can be discovered using the checkbox. Use
+`_drafts/` for articles that should be excluded from the normal site build.
+
 ## Local development
 
 Install Ruby+Devkit for Windows:
