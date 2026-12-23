@@ -1,6 +1,6 @@
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #f7f8fb;
   --text: #202124;
   --muted: #65676b;
@@ -10,6 +10,21 @@
   --panel: #ffffff;
   --panel-alt: #e8f4f2;
   --shadow: 0 18px 50px rgba(32, 33, 36, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #15191d;
+    --text: #edf1f4;
+    --muted: #aab3bb;
+    --line: #39434c;
+    --accent: #63c8b5;
+    --accent-dark: #8ddccb;
+    --panel: #20262c;
+    --panel-alt: #203a37;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  }
 }
 
 * {
@@ -686,6 +701,19 @@ h3 {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+    --bg: #f7f8fb;
+    --text: #202124;
+    --muted: #65676b;
+    --line: #d8dee8;
+    --accent: #0c6b5f;
+    --accent-dark: #084d45;
+    --panel: #ffffff;
+    --panel-alt: #e8f4f2;
+    --shadow: 0 18px 50px rgba(32, 33, 36, 0.1);
+  }
+
   .site-header,
   .site-footer,
   .post-filters,
