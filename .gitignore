@@ -6,3 +6,5 @@ _site/
 vendor/
 assets/css/style.css
 assets/css/style.css.map
+_sass/style-source.css
+_sass/style-source.css.map
