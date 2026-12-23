@@ -67,12 +67,8 @@ a:hover {
 .brand-mark {
   width: 36px;
   height: 36px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 8px;
-  color: #fff;
-  background: var(--accent);
-  box-shadow: var(--shadow);
+  display: block;
+  object-fit: contain;
 }
 
 .page-content {

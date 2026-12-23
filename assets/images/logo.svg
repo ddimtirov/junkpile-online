@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 701 701" version="1.1" xmlns="http://www.w3.org/2000/svg"
+     xml:space="preserve"
+     style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,-99.5,-299.5)">
+        <g transform="matrix(0.366177,0,0,0.366177,140.146848,166.96195)">
+            <g transform="matrix(4.780153,0,0,3.823284,-1544.102859,-1165.997765)">
+                <path d="M608.591,478.571L677.148,542.857L700,900L300.088,900L300.088,414.286L585.739,400L608.591,478.571Z" style="stroke:white;stroke-opacity:0;stroke-width:0.63px;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.366177,0,0,0.366177,140.146848,166.96195)">
+            <g transform="matrix(1.775485,0,0,1.420077,-478.584021,-40.859848)">
+                <rect x="300.088" y="400" width="399.912" height="500" style="fill:rgb(12,107,95);stroke:white;stroke-opacity:0;stroke-width:1.7px;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.366177,0,0,0.366177,140.146848,166.96195)">
+            <g transform="matrix(1.775485,0,0,1.420077,-478.584021,833.03368)">
+                <rect x="300.088" y="400" width="399.912" height="500" style="fill:rgb(12,107,95);stroke:white;stroke-opacity:0;stroke-width:1.7px;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.366177,0,0,0.366177,140.146848,166.96195)">
+            <g transform="matrix(1.775485,0,0,1.420077,395.309507,-40.859848)">
+                <rect x="300.088" y="400" width="399.912" height="500" style="fill:rgb(12,107,95);stroke:white;stroke-opacity:0;stroke-width:1.7px;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.366177,0,0,0.366177,140.146848,166.96195)">
+            <g transform="matrix(1.775485,0,0,1.420077,395.309507,833.03368)">
+                <rect x="300.088" y="400" width="399.912" height="500" style="fill:rgb(12,107,95);stroke:white;stroke-opacity:0;stroke-width:1.7px;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.484401,0,0,0.491667,254.679825,406.666609)">
+            <path d="M506.441,698.305L506.441,-13.559L712.881,-13.559L712.881,696.54L712.758,696.54C708.08,855.428 571.176,983.051 403.22,983.051C235.887,983.051 99.376,856.372 93.74,698.305L300.015,698.305C300.005,698.869 300,699.434 300,700C300,755.192 347.049,800 405,800C462.951,800 506.441,753.497 506.441,698.305Z" style="fill:white;stroke:white;stroke-opacity:0;stroke-width:2.05px;"/>
+        </g>
+    </g>
+</svg>
