@@ -21,6 +21,38 @@
 
     <footer class="site-footer">
       <p>&copy; {{ 'now' | date: '%Y' }} {{ site.title }}.</p>
+      <p class="site-footer-note">
+        This site is hosted on GitHub Pages and does not use analytics, tracking cookies, or user monitoring of any kind. If you have any questions, <button class="contact-trigger contact-footer-trigger" type="button" aria-haspopup="dialog" aria-controls="contact-dialog">get in touch</button>.
+      </p>
     </footer>
+
+    <button class="button contact-trigger contact-trigger-fixed" type="button" aria-haspopup="dialog" aria-controls="contact-dialog">💬 Get in touch</button>
+
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+      <div class="contact-dialog-header">
+        <h2 id="contact-dialog-title">Get in touch</h2>
+        <button class="contact-dialog-close" type="button" aria-label="Close contact form">&times;</button>
+      </div>
+      <form class="contact-form" action="https://www.form-to-email.com/api/s/3k-sijoMVjOl" method="POST" enctype="multipart/form-data">
+        <label for="reply-email">Reply address</label>
+        <input id="reply-email" type="email" name="reply-email" value="noreply@example.com" required>
+
+        <input type="hidden" name="page" value="{{ page.title | default: site.title | escape }}">
+        <input type="hidden" name="page-url" value="{{ page.url | absolute_url | escape }}">
+
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="7" required></textarea>
+
+        <div class="contact-form-actions">
+          <button class="button secondary contact-dialog-cancel" type="button">Cancel</button>
+          <button class="button" type="submit">Send message</button>
+        </div>
+        <p class="contact-form-notice">
+          This email is handled by <a href="https://www.form-to-email.com/" target="_blank" rel="noopener noreferrer">form-to-email.com</a>. I don’t collect any information, and I won’t be able to reply unless you provide a reply address.
+        </p>
+      </form>
+    </dialog>
+
+    <script src="{{ '/assets/js/contact-dialog.js' | relative_url }}" defer></script>
   </body>
 </html>

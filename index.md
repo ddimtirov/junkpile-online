@@ -1,13 +1,11 @@
 ---
 title: Home
-description: My free-time writings and music.
 ---
 
 <section class="post-index">
   <header class="post-index-header">
-    <p class="eyebrow">Junkpile Online</p>
-    <h1>Posts</h1>
-    <p class="lead">Free-time writings and music.</p>
+    <h1>Index</h1>
+    <p class="lead">My self-hosted writings and music. No recommendations, no tracking, no funnel - just content.</p>
   </header>
 
   {% if site.posts.size > 0 %}
@@ -94,7 +92,7 @@ description: My free-time writings and music.
     {% if unlisted_posts.size > 0 %}
       <label class="post-unlisted-toggle">
         <input id="show-unlisted" type="checkbox" autocomplete="off">
-        <span>Show unlisted posts</span>
+        <span>Show drafts</span>
       </label>
       <script>
         (() => {

@@ -16,6 +16,8 @@ kicker: "Soundcloud"
   src="https://w.soundcloud.com/player/?visual=true&amp;url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2221457939&amp;show_artwork=true">
 </iframe>
 
+<p class="print-embed-fallback">SoundCloud player: Song to the Siren (go to the page to view)</p>
+
 
 I wanted to record a complete song, so I covered this [Tim Buckley's classic](https://youtu.be/b6a50loAOIk),
 mixed and mastered by [Andrey Paschenko](https://www.fiverr.com/andreypaschenko)
